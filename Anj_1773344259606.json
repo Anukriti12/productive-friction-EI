@@ -1,0 +1,319 @@
+{
+  "sessionId": "Anj_1773344259606",
+  "participantName": "Anj",
+  "condition": "friction",
+  "paperId": "60bf101bd61fb5fa526c1ae25d808e86958724ad",
+  "startTime": 1773344259606,
+  "endTime": 1773344371786,
+  "totalDurationSeconds": 112,
+  "scrollLog": [
+    {
+      "t": 1773344261612,
+      "y": 0
+    },
+    {
+      "t": 1773344263606,
+      "y": 0
+    },
+    {
+      "t": 1773344265609,
+      "y": 700
+    },
+    {
+      "t": 1773344267610,
+      "y": 1644
+    },
+    {
+      "t": 1773344269607,
+      "y": 1644
+    },
+    {
+      "t": 1773344271607,
+      "y": 1644
+    },
+    {
+      "t": 1773344273607,
+      "y": 1644
+    },
+    {
+      "t": 1773344275606,
+      "y": 1644
+    },
+    {
+      "t": 1773344277612,
+      "y": 1644
+    },
+    {
+      "t": 1773344279614,
+      "y": 1644
+    },
+    {
+      "t": 1773344281607,
+      "y": 1644
+    },
+    {
+      "t": 1773344283609,
+      "y": 1644
+    },
+    {
+      "t": 1773344286218,
+      "y": 1644
+    },
+    {
+      "t": 1773344287608,
+      "y": 1644
+    },
+    {
+      "t": 1773344289606,
+      "y": 0
+    },
+    {
+      "t": 1773344291608,
+      "y": 0
+    },
+    {
+      "t": 1773344293614,
+      "y": 2495
+    },
+    {
+      "t": 1773344295612,
+      "y": 2208
+    },
+    {
+      "t": 1773344297608,
+      "y": 1881
+    },
+    {
+      "t": 1773344300226,
+      "y": 1881
+    },
+    {
+      "t": 1773344302216,
+      "y": 1881
+    },
+    {
+      "t": 1773344304218,
+      "y": 1881
+    },
+    {
+      "t": 1773344305612,
+      "y": 1881
+    },
+    {
+      "t": 1773344307614,
+      "y": 1881
+    },
+    {
+      "t": 1773344310220,
+      "y": 1881
+    },
+    {
+      "t": 1773344312222,
+      "y": 1881
+    },
+    {
+      "t": 1773344314217,
+      "y": 1881
+    },
+    {
+      "t": 1773344316219,
+      "y": 1881
+    },
+    {
+      "t": 1773344318181,
+      "y": 1881
+    },
+    {
+      "t": 1773344319608,
+      "y": 1881
+    },
+    {
+      "t": 1773344321607,
+      "y": 1881
+    },
+    {
+      "t": 1773344323606,
+      "y": 1881
+    },
+    {
+      "t": 1773344325610,
+      "y": 1881
+    },
+    {
+      "t": 1773344327614,
+      "y": 1881
+    },
+    {
+      "t": 1773344329607,
+      "y": 1881
+    },
+    {
+      "t": 1773344331615,
+      "y": 1881
+    },
+    {
+      "t": 1773344333614,
+      "y": 1881
+    },
+    {
+      "t": 1773344336220,
+      "y": 1881
+    },
+    {
+      "t": 1773344338216,
+      "y": 1881
+    },
+    {
+      "t": 1773344340219,
+      "y": 1881
+    },
+    {
+      "t": 1773344342217,
+      "y": 1881
+    },
+    {
+      "t": 1773344343613,
+      "y": 1881
+    },
+    {
+      "t": 1773344345612,
+      "y": 1881
+    },
+    {
+      "t": 1773344348219,
+      "y": 1881
+    },
+    {
+      "t": 1773344349937,
+      "y": 1881
+    },
+    {
+      "t": 1773344351613,
+      "y": 1881
+    },
+    {
+      "t": 1773344353611,
+      "y": 1881
+    },
+    {
+      "t": 1773344356216,
+      "y": 1881
+    },
+    {
+      "t": 1773344358220,
+      "y": 1881
+    },
+    {
+      "t": 1773344359613,
+      "y": 1881
+    },
+    {
+      "t": 1773344361613,
+      "y": 1881
+    },
+    {
+      "t": 1773344363608,
+      "y": 0
+    },
+    {
+      "t": 1773344365613,
+      "y": 1920
+    },
+    {
+      "t": 1773344367609,
+      "y": 5109
+    },
+    {
+      "t": 1773344369614,
+      "y": 7552
+    },
+    {
+      "t": 1773344371625,
+      "y": 6684
+    }
+  ],
+  "backwardScrolls": [
+    {
+      "t": 1773344289606,
+      "fromY": 1644,
+      "toY": 0,
+      "distance": 1644
+    },
+    {
+      "t": 1773344295612,
+      "fromY": 2495,
+      "toY": 2208,
+      "distance": 287
+    },
+    {
+      "t": 1773344297608,
+      "fromY": 2208,
+      "toY": 1881,
+      "distance": 327
+    },
+    {
+      "t": 1773344363608,
+      "fromY": 1881,
+      "toY": 0,
+      "distance": 1881
+    },
+    {
+      "t": 1773344371625,
+      "fromY": 7552,
+      "toY": 6684,
+      "distance": 868
+    }
+  ],
+  "reReadingEvents": [
+    {
+      "t": 1773344289606,
+      "fromY": 1644,
+      "toY": 0,
+      "distance": 1644
+    },
+    {
+      "t": 1773344363608,
+      "fromY": 1881,
+      "toY": 0,
+      "distance": 1881
+    },
+    {
+      "t": 1773344371625,
+      "fromY": 7552,
+      "toY": 6684,
+      "distance": 868
+    }
+  ],
+  "totalReReadingEvents": 3,
+  "sectionDwellTimes": {},
+  "claimsIdentified": [
+    "A usability study showed that the tool helps researchers of all experience levels read papers.",
+    "Most readers expressed confusion at nonce words in the text. Many readers were reluctant to look up what the words meant given the anticipated cost of doing so.",
+    "A paper can contain hundreds of them; indeed, a single passage may contain dozens closely packed together.",
+    "nonce words are sometimes assigned multiple definitions within the same paper."
+  ],
+  "elaborativePrompts": [
+    {
+      "claimIdx": 3,
+      "claimText": "nonce words are sometimes assigned multiple definitions within the same paper.",
+      "panelOpenTime": 1773344268810,
+      "firstKeypressTime": null,
+      "revealClickTime": null,
+      "panelCloseTime": 1773344327371,
+      "latencyToEngageMs": null,
+      "writingDurationMs": null,
+      "expertReadTimeMs": null,
+      "userResponse": "",
+      "responseChars": 0,
+      "responseWords": 0,
+      "skipped": true,
+      "revealed": false
+    }
+  ],
+  "summary": {
+    "totalPromptsShown": 1,
+    "totalPromptsEngaged": 0,
+    "totalPromptsSkipped": 1,
+    "totalRevealed": 0
+  }
+}

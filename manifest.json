@@ -1,21 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "Elaborative Interrogation Reader",
+  "name": "Elaborative Interrogation Study",
   "version": "1.0",
-  "description": "Adds elaborative interrogation friction to Semantic Reader papers",
+  "description": "Elaborative Interrogation Study extension",
 
-  "permissions": [
-    "activeTab",
-    "storage"
-  ],
+  "permissions": ["storage"],
 
   "host_permissions": [
     "https://www.semanticscholar.org/*",
-    "https://api.anthropic.com/*"
+    "https://api.anthropic.com/*",
+    "https://www.googleapis.com/*",
+    "https://oauth2.googleapis.com/*"
   ],
 
   "background": {
-    "service_worker": "background.js"
+  "service_worker": "background.js",
+  "scripts": ["config.js"] 
   },
 
   "content_scripts": [
@@ -25,10 +25,5 @@
       "css": ["styles.css"],
       "run_at": "document_idle"
     }
-  ],
-
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "Elaborative Interrogation"
-  }
+  ]
 }

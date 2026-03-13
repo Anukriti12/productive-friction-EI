@@ -1,271 +1,181 @@
-/* styles.css */
-/* These styles are injected into the Semantic Reader page */
+/* styles.css — injected into Semantic Reader */
 
-/* ── Highlighted claims in the paper text ─────────────────────────────────── */
-.elaborative-claim {
-  background: linear-gradient(120deg, #fde68a 0%, #fbbf24 100%);
-  cursor: pointer;
-  border-radius: 3px;
-  padding: 1px 2px;
-  transition: background 0.2s, box-shadow 0.2s;
-  border-bottom: 2px solid #f59e0b;
+/* ── Setup modal overlay ─────────────────────────────────────────────────── */
+.rs-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 9999999;
+  display: flex; align-items: center; justify-content: center;
 }
-
-.elaborative-claim:hover {
-  background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 100%);
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
-}
-
-.elaborative-claim--active {
-  background: linear-gradient(120deg, #c4b5fd 0%, #a78bfa 100%);
-  border-bottom-color: #7c3aed;
-}
-
-.elaborative-claim--done {
-  background: #d1fae5;
-  border-bottom-color: #10b981;
-  cursor: default;
-}
-
-
-/* ── Main elaborative interrogation panel ─────────────────────────────────── */
-#ei-panel {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 420px;
-  max-height: 80vh;
-  overflow-y: auto;
+.rs-modal {
   background: #1e1b4b;
   border: 1px solid #4c1d95;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  z-index: 999999;
+  border-radius: 14px;
+  padding: 28px 32px;
+  width: 360px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 14px;
-  color: #e0e0e0;
-  animation: ei-slide-in 0.3s ease;
 }
-
-@keyframes ei-slide-in {
-  from { transform: translateY(30px); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
+.rs-modal-title {
+  font-size: 20px; font-weight: 700;
+  color: #c4b5fd; margin-bottom: 6px;
 }
-
-
-/* ── Panel header ─────────────────────────────────────────────────────────── */
-#ei-header {
-  display: flex;
-  align-items: center;
-  padding: 12px 16px;
-  background: #2e1065;
-  border-radius: 12px 12px 0 0;
-  border-bottom: 1px solid #4c1d95;
+.rs-modal-sub {
+  font-size: 13px; color: #888; margin-bottom: 20px;
 }
-
-#ei-icon {
-  font-size: 18px;
-  margin-right: 8px;
+.rs-label {
+  display: block; font-size: 12px;
+  color: #aaa; margin-bottom: 6px;
 }
-
-#ei-title {
-  flex: 1;
-  font-weight: 600;
-  font-size: 14px;
-  color: #c4b5fd;
-  letter-spacing: 0.3px;
-}
-
-#ei-close {
-  background: none;
-  border: none;
-  color: #888;
-  cursor: pointer;
-  font-size: 16px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  line-height: 1;
-}
-
-#ei-close:hover {
-  background: #4c1d95;
-  color: #e0e0e0;
-}
-
-
-/* ── Claim display ────────────────────────────────────────────────────────── */
-#ei-claim-box {
-  margin: 14px 16px 0;
-}
-
-#ei-claim-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #7c3aed;
-  margin-bottom: 6px;
-}
-
-#ei-claim-text {
-  background: #2d2b55;
-  border-left: 3px solid #a78bfa;
-  padding: 10px 12px;
-  border-radius: 0 6px 6px 0;
-  font-style: italic;
-  color: #c4b5fd;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-
-/* ── Prompt question ──────────────────────────────────────────────────────── */
-#ei-prompt {
-  margin: 14px 16px 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #f0e6ff;
-  line-height: 1.4;
-}
-
-
-/* ── Response textarea ────────────────────────────────────────────────────── */
-#ei-response {
-  display: block;
-  width: calc(100% - 32px);
-  margin: 0 16px;
-  padding: 10px;
-  background: #2d2b55;
-  border: 1px solid #4c1d95;
-  border-radius: 8px;
-  color: #e0e0e0;
-  font-size: 13px;
-  line-height: 1.5;
-  resize: vertical;
-  font-family: inherit;
+.rs-input {
+  width: 100%; padding: 10px;
+  background: #2d2b55; border: 1px solid #4c1d95;
+  border-radius: 8px; color: #e0e0e0; font-size: 14px;
   box-sizing: border-box;
 }
-
-#ei-response:focus {
-  outline: none;
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.2);
+.rs-input:focus { outline: none; border-color: #a78bfa; }
+.rs-radio-group {
+  display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;
+}
+.rs-radio {
+  display: flex; align-items: center; gap: 10px;
+  background: #2d2b55; border: 1px solid #4c1d95;
+  border-radius: 8px; padding: 10px 14px;
+  cursor: pointer; font-size: 13px; color: #c4b5fd;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rs-radio:has(input:checked) {
+  border-color: #a78bfa; background: #3b2f6b;
+}
+.rs-radio input { margin: 0; accent-color: #a78bfa; }
+.rs-btn-primary {
+  width: 100%; padding: 11px;
+  background: #7c3aed; color: white;
+  border: none; border-radius: 8px;
+  cursor: pointer; font-size: 14px; font-weight: 600;
+  transition: background 0.15s;
+}
+.rs-btn-primary:hover { background: #6d28d9; }
+.rs-error {
+  margin-top: 10px; font-size: 12px; color: #f87171; text-align: center; min-height: 16px;
 }
 
-#ei-response::placeholder {
-  color: #666;
+/* ── Claim highlights in paper ───────────────────────────────────────────── */
+.rs-claim {
+  background: linear-gradient(120deg, #fde68a, #fbbf24);
+  cursor: pointer; border-radius: 3px; padding: 1px 3px;
+  border-bottom: 2px solid #f59e0b;
+  transition: box-shadow 0.15s;
 }
+.rs-claim:hover { box-shadow: 0 2px 8px rgba(245,158,11,0.5); }
+.rs-claim--active { background: linear-gradient(120deg, #c4b5fd, #a78bfa); border-bottom-color: #7c3aed; }
+.rs-claim--done   { background: #d1fae5; border-bottom-color: #10b981; cursor: default; }
 
-
-/* ── Buttons row ──────────────────────────────────────────────────────────── */
-#ei-buttons {
-  display: flex;
-  align-items: center;
-  padding: 10px 16px;
-  gap: 12px;
+/* ── EI Panel ────────────────────────────────────────────────────────────── */
+#rs-panel {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 420px; max-height: 82vh; overflow-y: auto;
+  background: #1e1b4b; border: 1px solid #4c1d95; border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px; color: #e0e0e0;
+  animation: rs-slide 0.25s ease;
 }
-
-#ei-reveal-btn {
-  background: #7c3aed;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.2s;
+@keyframes rs-slide {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }
-
-#ei-reveal-btn:hover:not(:disabled) {
-  background: #6d28d9;
-}
-
-#ei-reveal-btn:disabled {
-  background: #3b3668;
-  color: #666;
-  cursor: not-allowed;
-}
-
-#ei-char-count {
-  font-size: 11px;
-  color: #666;
-}
-
-
-/* ── Expert answer section ────────────────────────────────────────────────── */
-#ei-divider {
-  height: 1px;
-  background: #4c1d95;
-  margin: 0 16px;
-}
-
-#ei-expert-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #10b981;
-  margin: 12px 16px 6px;
-}
-
-#ei-expert-text {
-  margin: 0 16px 12px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #d1fae5;
-  background: #0d3a2d;
-  border-left: 3px solid #10b981;
-  padding: 10px 12px;
-  border-radius: 0 6px 6px 0;
-}
-
-
-/* ── Footer ───────────────────────────────────────────────────────────────── */
-#ei-footer {
-  padding: 10px 16px 14px;
-}
-
-#ei-done-btn {
-  width: 100%;
-  padding: 9px;
-  background: transparent;
-  border: 1px solid #4c1d95;
-  color: #a78bfa;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: all 0.2s;
-}
-
-#ei-done-btn:hover {
+.rs-panel-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px;
   background: #2e1065;
-  border-color: #7c3aed;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid #4c1d95;
 }
+.rs-panel-icon  { font-size: 18px; }
+.rs-panel-title { flex: 1; font-weight: 600; color: #c4b5fd; font-size: 14px; }
+.rs-panel-close {
+  background: none; border: none; color: #666;
+  cursor: pointer; font-size: 16px; padding: 2px 6px; border-radius: 4px;
+}
+.rs-panel-close:hover { background: #4c1d95; color: #e0e0e0; }
 
+.rs-panel-claim-label {
+  margin: 14px 16px 5px;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #7c3aed;
+}
+.rs-panel-claim {
+  margin: 0 16px;
+  background: #2d2b55; border-left: 3px solid #a78bfa;
+  padding: 10px 12px; border-radius: 0 6px 6px 0;
+  font-style: italic; color: #c4b5fd; font-size: 13px; line-height: 1.5;
+}
+.rs-panel-question {
+  margin: 14px 16px 8px;
+  font-size: 14px; font-weight: 600; color: #f0e6ff; line-height: 1.4;
+}
+.rs-panel-textarea {
+  display: block;
+  width: calc(100% - 32px); margin: 0 16px;
+  padding: 10px; background: #2d2b55; border: 1px solid #4c1d95;
+  border-radius: 8px; color: #e0e0e0; font-size: 13px; line-height: 1.5;
+  resize: vertical; font-family: inherit; box-sizing: border-box;
+}
+.rs-panel-textarea:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 0 2px rgba(167,139,250,0.2); }
+.rs-panel-textarea::placeholder { color: #555; }
 
-/* ── Loading badge ────────────────────────────────────────────────────────── */
-#ei-badge {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  background: #1e1b4b;
-  border: 1px solid #4c1d95;
-  color: #c4b5fd;
-  padding: 8px 14px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-family: -apple-system, sans-serif;
+.rs-panel-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+}
+.rs-btn-reveal {
+  background: #7c3aed; color: white; border: none;
+  padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background 0.15s;
+}
+.rs-btn-reveal:hover:not(:disabled) { background: #6d28d9; }
+.rs-btn-reveal:disabled { background: #3b3668; color: #555; cursor: not-allowed; }
+.rs-char-count { font-size: 11px; color: #555; }
+
+.rs-expert-label {
+  margin: 12px 16px 5px;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #10b981;
+}
+.rs-expert-text {
+  margin: 0 16px 12px;
+  background: #0d3a2d; border-left: 3px solid #10b981;
+  padding: 10px 12px; border-radius: 0 6px 6px 0;
+  font-size: 13px; line-height: 1.6; color: #d1fae5;
+}
+.rs-btn-done {
+  display: block; width: calc(100% - 32px); margin: 0 16px 14px;
+  padding: 9px; background: transparent; border: 1px solid #4c1d95;
+  color: #a78bfa; border-radius: 6px; cursor: pointer; font-size: 13px;
+  transition: all 0.15s;
+}
+.rs-btn-done:hover { background: #2e1065; border-color: #7c3aed; }
+
+/* ── End session button ──────────────────────────────────────────────────── */
+.rs-end-btn {
+  position: fixed; bottom: 24px; left: 24px;
+  padding: 10px 20px;
+  background: #10b981; color: white;
+  border: none; border-radius: 8px;
+  cursor: pointer; font-size: 13px; font-weight: 600;
   z-index: 999998;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  animation: ei-fade-in 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: background 0.15s;
 }
+.rs-end-btn:hover    { background: #059669; }
+.rs-end-btn:disabled { background: #374151; cursor: default; }
 
-#ei-badge.ei-badge--error {
-  background: #3b0a0a;
-  border-color: #7f1d1d;
-  color: #fca5a5;
+/* ── Toast ───────────────────────────────────────────────────────────────── */
+#rs-toast {
+  position: fixed; top: 16px; right: 16px;
+  background: #1e1b4b; border: 1px solid #4c1d95; color: #c4b5fd;
+  padding: 9px 16px; border-radius: 20px; font-size: 12px;
+  font-family: -apple-system, sans-serif;
+  z-index: 999998; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: rs-slide 0.2s ease;
 }
-
-@keyframes ei-fade-in {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+#rs-toast.rs-toast--error { background: #3b0a0a; border-color: #7f1d1d; color: #fca5a5; }
